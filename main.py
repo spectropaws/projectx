@@ -1,3 +1,4 @@
+import asyncio
 import sys
 import os
 import re
@@ -22,8 +23,18 @@ class LLMWorker(QThread):
     
     def run(self):
         try:
-            result = self.llm_generator.generate_nix_config(self.prompt)
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+
+            result = loop.run_until_complete(
+                self.llm_generator.generate_nix_config(self.prompt)
+            )
+
+            loop.run_until_complete(self.llm_generator.close())
+            loop.close()
+
             self.finished.emit(result)
+
         except Exception as e:
             self.error.emit(str(e))
 

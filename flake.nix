@@ -26,13 +26,16 @@
             python313
             python313Packages.pip
             python313Packages.setuptools
+            python313Packages.httpx
 
             # LLM / LangChain stack
             python313Packages.llama-cpp-python
             python313Packages.langchain
             python313Packages.langchain-community
+            python313Packages.openai
             python313Packages.pydantic
             python313Packages.pydantic-core
+            python313Packages.pydantic-settings
             
             # Vector/ML stack
             python313Packages.numpy

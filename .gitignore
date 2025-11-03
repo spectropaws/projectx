@@ -1,3 +1,7 @@
 __pycache__/
 venv/
 services/unsloth.Q8_0.gguf
+
+configuration.nix
+temp_config.nix
+.env
