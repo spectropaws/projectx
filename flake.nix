@@ -44,6 +44,7 @@
             
             # GUI
             python313Packages.pyqt6
+            python313Packages.pyside6
 
             # Nix tools
             nix-eval-jobs

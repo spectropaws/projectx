@@ -52,7 +52,8 @@ class LLMGeneratorNative(LLMGeneratorBaseClass):
             response = self.llm(prompt)
             print(f"Raw Response: {response}")
             # Strip common prefixes and clean the response
-            clean_res = clean_response(response)
+            # clean_res = clean_response(response)
+            clean_res = response 
             print(f"LLM Response: {clean_res}")
             return clean_res
         except Exception as e:
@@ -146,7 +147,8 @@ class LLMGeneratorAPI(LLMGeneratorBaseClass):
                         print(raw_res)
                         print(f"{'='*60}\n")
                         
-                        clean_res = clean_response(raw_res)
+                        # clean_res = clean_response(raw_res)
+                        clean_res = raw_res
                         
                         print(f"\n{'='*60}")
                         print(f"CLEANED RESPONSE (length: {len(clean_res)} chars):")
