@@ -1,0 +1,46 @@
+services:
+  searxng:
+    image: searxng/searxng
+    container_name: searxng
+    ports:
+      - "8080:8080"
+    environment:
+      - SEARXNG_SECRET=some_random_string_idk
+      - SEARXNG_BASE_URL=http://localhost:8080/
+      - BIND_ADDRESS=0.0.0.0:8080
+    volumes:
+      - ./searxng_settings/settings.yml:/etc/searxng/settings.yml:ro
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    restart: unless-stopped
+    healthcheck:
+      # test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    networks:
+      - searxng_network
+
+  searcrawl:
+    build:
+      context: .
+      dockerfile: searcrawl.Dockerfile
+    container_name: searcrawl
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      searxng:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - searxng_network
+
+
+networks:
+  searxng_network:
+    driver: bridge
